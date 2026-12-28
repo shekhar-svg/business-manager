@@ -1,0 +1,19 @@
+{
+  "name": "business-manager-saas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Business Manager multi-company SaaS web and Android wrapper",
+  "scripts": {
+    "web:serve": "npx http-server . -p 8080 -c-1",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

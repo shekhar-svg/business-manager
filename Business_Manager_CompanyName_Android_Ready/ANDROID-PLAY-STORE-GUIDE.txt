@@ -1,0 +1,100 @@
+BUSINESS MANAGER - ANDROID / GOOGLE PLAY PREPARATION
+====================================================
+
+WHAT IS INCLUDED
+----------------
+- Responsive web application pages.
+- PWA manifest, icons, service worker and install metadata.
+- Capacitor configuration and package manifest for generating an Android project.
+- Play Store release checklist.
+
+IMPORTANT: THIS ZIP IS NOT AN AAB FILE
+--------------------------------------
+Google Play requires an Android App Bundle (.aab) for a new app. This package
+contains the web app and Android wrapper setup. The native Android project and
+signed .aab must be generated on a computer with Node.js, Android Studio, the
+Android SDK and a release signing key. This cannot be completed by uploading
+this ZIP directly.
+
+WEB DEPLOYMENT
+--------------
+1. Create a NEW Supabase project only for Business Manager.
+2. Run database/phase1-schema.sql in that new project's SQL Editor.
+3. Put the new project's URL and publishable/anon key in js/config.js.
+4. Never put a service_role key in browser code.
+5. Deploy this folder to an HTTPS website (custom domain or GitHub Pages).
+6. Configure Supabase Auth Site URL and redirect URLs to the deployed domain.
+7. Test company registration, approval, login and tenant separation with two
+   different company accounts before inviting customers.
+8. On Android Chrome, open the HTTPS website and choose Install app / Add to Home
+   screen. On iPhone Safari, use Share > Add to Home Screen.
+
+ANDROID WRAPPER BUILD (WINDOWS)
+-------------------------------
+Prerequisites: Node.js LTS, Android Studio, Android SDK Platform 36, and a JDK
+supported by the installed Android Gradle Plugin.
+
+1. Extract this folder on your development computer.
+2. Open a terminal in this folder and run:
+      npm install
+      npx cap add android
+3. Ensure the generated Android project targets API 36 (compileSdk 36 and
+   targetSdk 36) and uses a current compatible Android Gradle Plugin. Google
+   Play's policy effective 31 August 2026 requires new mobile apps to target
+   Android 16 / API 36 or higher.
+4. Run:
+      npx cap sync android
+      npx cap open android
+5. In Android Studio, test on a real Android phone and emulator. Check login,
+   registration, keyboard behavior, navigation, links, session persistence,
+   network failure and sign out.
+6. Configure a unique final application ID before the first Play release.
+   The current ID is a suggested placeholder: com.doselectronics.businessmanager.
+   Package names are permanent once published; confirm ownership before release.
+7. Generate a signed Android App Bundle (.aab) using Build > Generate Signed
+   Bundle / APK > Android App Bundle. Create and securely back up the upload key.
+8. Upload the .aab to a Play Console internal testing track first.
+
+GOOGLE PLAY CONSOLE CHECKLIST
+-----------------------------
+- Google Play developer account and identity verification.
+- Final app name, package ID, app icon and feature graphic.
+- Phone/tablet screenshots and store description.
+- Public privacy policy URL and accurate Data Safety declarations.
+- App access instructions / reviewer test account if login is required.
+- Content rating questionnaire and target audience declarations.
+- Data deletion / account deletion process if users can create accounts.
+- Permission declarations only for permissions actually used.
+- Signed .aab, version code and release notes.
+- Complete any testing requirements shown in your Play Console account.
+
+CURRENT LIMITATIONS / RELEASE BLOCKERS
+--------------------------------------
+- Supabase URL and publishable key are still placeholders in js/config.js.
+- Database schema has not been run or tested against your new Supabase project.
+- This Phase 1 app is a registration, approval and workspace foundation. It is
+  not yet a finished general-purpose business manager; inventory, invoicing,
+  accounting, payroll and other full business workflows are future modules.
+- Privacy policy, terms, data deletion workflow, operational backups, monitoring,
+  full security review and Play Store listing assets still need completion.
+- The service worker caches only static app-shell files. It deliberately does
+  not cache Supabase authentication, database or storage responses. An internet
+  connection is required for account access and live company data.
+- A Play Store review can reject a thin website wrapper if it does not provide
+  an adequate app experience. Test the native experience and comply with all
+  current Play policies before submission.
+
+KEEP THE EXISTING DOS ELECTRONICS APPLICATION SEPARATE
+------------------------------------------------------
+This package is configured for a NEW Supabase project. Do not copy the existing
+Dos Electronics project's secret keys here and do not run this schema against
+that production database. No Play Store upload or publication has been done.
+
+
+ANDROID APK BUILD STATUS — IMPORTANT
+This package contains Capacitor configuration, but it is not itself a compiled APK.
+A signed APK/AAB requires an Android SDK, Android build tools, Gradle, a signing key,
+and a production HTTPS website/domain with Supabase Auth redirect URLs configured.
+The local development URL http://127.0.0.1:5501 cannot be used by an Android phone as
+a production app address. Do not distribute an APK until the app is hosted on HTTPS
+and the Supabase redirect/deep-link flow has been tested on a real Android device.
