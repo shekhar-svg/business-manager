@@ -44,7 +44,7 @@
   const recoveryForm=$("recovery-form");
   if(recoveryForm)recoveryForm.addEventListener("submit",async e=>{
     e.preventDefault();const email=$("recovery-email").value.trim().toLowerCase();const button=recoveryForm.querySelector('button[type="submit"]');if(button)button.disabled=true;message("Sending recovery email…");
-    try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/reset-password.html"});if(error)throw error;message("If an account exists for this email, a password recovery email has been sent. Open the newest email only.",true);recoveryForm.reset();}
+    try{const {error}=await client.auth.resetPasswordForEmail(email,{redirectTo: new URL("reset-password.html", window.location.href).href});if(error)throw error;message("If an account exists for this email, a password recovery email has been sent. Open the newest email only.",true);recoveryForm.reset();}
     catch(err){showError("Could not send recovery email: ",err);}finally{if(button)button.disabled=false;}
   });
   const loginForm=$("login-form");
